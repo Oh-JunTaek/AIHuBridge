@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-11-29T02:43:52.024Z",
-  "total": 212,
+  "fetchedAt": "2026-11-30T03:01:58.588Z",
+  "total": 207,
   "status": "success",
   "sources": [
     {
@@ -41,13 +41,13 @@
       "status": "success",
       "received": 871,
       "accepted": 125,
-      "retained": 54,
+      "retained": 48,
       "rejected": 746
     },
     {
       "id": "coex-events",
       "status": "success",
-      "received": 4,
+      "received": 3,
       "accepted": 1,
       "retained": 1
     },
@@ -56,7 +56,7 @@
       "status": "success",
       "received": 40,
       "accepted": 15,
-      "retained": 16
+      "retained": 17
     }
   ],
   "policy": "국내 현장 또는 온라인 참여가 확인된 일정만 표시하고 지난 행사·공고는 30일 보관"
