@@ -1,58 +1,239 @@
-// 공개 프로필 DID를 고정해 계정 사칭이나 핸들 변경의 영향을 줄인다.
-export const socialSources = [
-  { id: 'anthropic', company: 'Anthropic', actor: 'did:plc:7xblllgnpqtiotu62pic747n', handle: 'anthropic.com', channel: '기업 공식', products: ['Claude'] },
-  { id: 'huggingface', company: 'Hugging Face', actor: 'did:plc:qcm5pejjqltepp6kztn6pzib', handle: 'hf.co', channel: '기업 공식', products: ['Hugging Face'] },
-  { id: 'thomas-wolf', company: 'Hugging Face', actor: 'did:plc:gntu4wsyt6gtzle3t2kinr6o', handle: 'thomwolf.bsky.social', channel: '관계자 개인', products: ['Hugging Face'] },
-];
-// 요청에 의해 제외해야 하는 글의 AT URI를 여기에 기록한다. 원문 삭제는 다음 조회에 반영된다.
-export const suppressedPostUris = [];
+export const socialRoleLabels = {
+  official: '기업 공식',
+  leader: '창립자·임원',
+  curator: 'AI 큐레이터·실무자',
+};
 
-// 게시 시각 기준 7일까지만 메모리에 유지한다. 미래 시각은 표시하지 않는다.
-export function recentSocialPosts(posts, now = Date.now()) {
-  const cutoff = now - 7 * 86400000;
-  return posts.filter((post) => { const time = Date.parse(post.date); return Number.isFinite(time) && time >= cutoff && time <= now; });
-}
-
-export const mastodonSources = [
-  { id:'mozilla-ai', company:'Mozilla.ai', accountId:'111910184138509793', actor:'MozillaAI', handle:'MozillaAI@mastodon.social', channel:'기업 공식', products:['Mozilla.ai'], origin:'https://mastodon.social', profile:'https://mastodon.social/@MozillaAI' },
+export const socialTopics = [
+  '모델 출시',
+  '산업 동향',
+  '실무 활용',
+  '기술 해설',
+  '연구/논문',
+  '오픈소스',
 ];
 
-// 각 AI 선도 대기업의 실제 메인 텍스트/공지 소통 창구 (X/Twitter)
-export const majorChannels = [
-  { id: 'elonmusk', company: 'xAI / Grok', name: 'Elon Musk', handle: 'elonmusk', platform: 'X', url: 'https://x.com/elonmusk', role: 'xAI 창립자', note: 'Grok 및 xAI 최신 모델 실시간 발표 메인 창구' },
-  { id: 'xai', company: 'xAI / Grok', name: 'xAI 공식', handle: 'xai', platform: 'X', url: 'https://x.com/xai', role: '기업 공식', note: 'Grok 정식 릴리즈 및 엔지니어링 공지' },
-  { id: 'openai-x', company: 'OpenAI', name: 'OpenAI 공식', handle: 'OpenAI', platform: 'X', url: 'https://x.com/OpenAI', role: '기업 공식', note: '신규 모델 및 서비스 업데이트' },
-  { id: 'sama', company: 'OpenAI', name: 'Sam Altman', handle: 'sama', platform: 'X', url: 'https://x.com/sama', role: 'CEO 개인', note: 'OpenAI 로드맵 및 비전 소통' },
-  { id: 'anthropic-x', company: 'Anthropic', name: 'Anthropic 공식', handle: 'AnthropicAI', platform: 'X', url: 'https://x.com/AnthropicAI', role: '기업 공식', note: 'Claude 모델 및 안전성 연구 발표' },
-  { id: 'deepmind-x', company: 'Google', name: 'Google DeepMind', handle: 'GoogleDeepMind', platform: 'X', url: 'https://x.com/GoogleDeepMind', role: '기업 공식', note: 'Gemini 및 선행 AI 연구 발표' },
-  { id: 'nvidia-x', company: 'NVIDIA', name: 'NVIDIA AI', handle: 'NVIDIAAI', platform: 'X', url: 'https://x.com/NVIDIAAI', role: '기업 공식', note: '가속 컴퓨팅 및 기업용 AI 솔루션' },
+// 자동 수집이 제한되는 플랫폼(X, Threads)의 검증된 메인 소통 창구를 정적 큐레이션으로 제공한다.
+// 개인 계정(창립자·임원, AI 큐레이터·실무자)은 기업의 공식 입장이 아님을 구분한다.
+export const socialChannels = [
+  // 기업 공식
+  {
+    id: 'openai-official',
+    name: 'OpenAI 공식',
+    handle: 'OpenAI',
+    company: 'OpenAI',
+    role: 'official',
+    roleLabel: socialRoleLabels.official,
+    isOfficialAccount: true,
+    platform: 'X',
+    language: 'en',
+    topics: ['모델 출시', '산업 동향'],
+    url: 'https://x.com/OpenAI',
+    description: 'ChatGPT, GPT 시리즈 등 신규 모델 출시 및 공식 서비스 공지 채널입니다.',
+    verifiedAt: '2026-12-01',
+  },
+  {
+    id: 'anthropic-official',
+    name: 'Anthropic 공식',
+    handle: 'AnthropicAI',
+    company: 'Anthropic',
+    role: 'official',
+    roleLabel: socialRoleLabels.official,
+    isOfficialAccount: true,
+    platform: 'X',
+    language: 'en',
+    topics: ['모델 출시', '기술 해설', '연구/논문'],
+    url: 'https://x.com/AnthropicAI',
+    description: 'Claude 모델 업데이트와 AI 안전성·해석 가능성 연구 소식을 발표합니다.',
+    verifiedAt: '2026-12-01',
+  },
+  {
+    id: 'google-deepmind-official',
+    name: 'Google DeepMind',
+    handle: 'GoogleDeepMind',
+    company: 'Google',
+    role: 'official',
+    roleLabel: socialRoleLabels.official,
+    isOfficialAccount: true,
+    platform: 'X',
+    language: 'en',
+    topics: ['연구/논문', '모델 출시'],
+    url: 'https://x.com/GoogleDeepMind',
+    description: 'Gemini 모델과 AlphaFold 등 구글의 선행 AI 연구 성과를 공개합니다.',
+    verifiedAt: '2026-12-01',
+  },
+  {
+    id: 'xai-official',
+    name: 'xAI 공식',
+    handle: 'xai',
+    company: 'xAI / Grok',
+    role: 'official',
+    roleLabel: socialRoleLabels.official,
+    isOfficialAccount: true,
+    platform: 'X',
+    language: 'en',
+    topics: ['모델 출시', '산업 동향'],
+    url: 'https://x.com/xai',
+    description: 'Grok 모델 정식 릴리즈 및 xAI 엔지니어링 공식 공지 채널입니다.',
+    verifiedAt: '2026-12-01',
+  },
+  {
+    id: 'nvidia-ai-official',
+    name: 'NVIDIA AI',
+    handle: 'NVIDIAAI',
+    company: 'NVIDIA',
+    role: 'official',
+    roleLabel: socialRoleLabels.official,
+    isOfficialAccount: true,
+    platform: 'X',
+    language: 'en',
+    topics: ['산업 동향', '기술 해설'],
+    url: 'https://x.com/NVIDIAAI',
+    description: 'AI 가속 컴퓨팅, 추론 최적화 및 엔터프라이즈 AI 솔루션 소식을 전합니다.',
+    verifiedAt: '2026-12-01',
+  },
+  {
+    id: 'huggingface-official',
+    name: 'Hugging Face',
+    handle: 'huggingface',
+    company: 'Hugging Face',
+    role: 'official',
+    roleLabel: socialRoleLabels.official,
+    isOfficialAccount: true,
+    platform: 'X',
+    language: 'en',
+    topics: ['오픈소스', '연구/논문', '모델 출시'],
+    url: 'https://x.com/huggingface',
+    description: '오픈소스 모델·데이터셋 허브와 커뮤니티 주요 AI 프로젝트 소식을 공유합니다.',
+    verifiedAt: '2026-12-01',
+  },
+
+  // 창립자·임원 (개인 계정)
+  {
+    id: 'elonmusk-leader',
+    name: 'Elon Musk',
+    handle: 'elonmusk',
+    company: 'xAI / Grok',
+    role: 'leader',
+    roleLabel: socialRoleLabels.leader,
+    isOfficialAccount: false,
+    platform: 'X',
+    language: 'en',
+    topics: ['모델 출시', '산업 동향'],
+    url: 'https://x.com/elonmusk',
+    description: 'xAI 창립자로 Grok 및 xAI 관련 주요 업데이트를 가장 빠르게 언급하는 개인 계정입니다.',
+    verifiedAt: '2026-12-01',
+  },
+  {
+    id: 'sama-leader',
+    name: 'Sam Altman',
+    handle: 'sama',
+    company: 'OpenAI',
+    role: 'leader',
+    roleLabel: socialRoleLabels.leader,
+    isOfficialAccount: false,
+    platform: 'X',
+    language: 'en',
+    topics: ['산업 동향', '모델 출시'],
+    url: 'https://x.com/sama',
+    description: 'OpenAI CEO로 제품 로드맵, 산업 전망 및 주요 발표 예고를 공유하는 개인 계정입니다.',
+    verifiedAt: '2026-12-01',
+  },
+  {
+    id: 'demis-hassabis-leader',
+    name: 'Demis Hassabis',
+    handle: 'demishassabis',
+    company: 'Google',
+    role: 'leader',
+    roleLabel: socialRoleLabels.leader,
+    isOfficialAccount: false,
+    platform: 'X',
+    language: 'en',
+    topics: ['연구/논문', '산업 동향'],
+    url: 'https://x.com/demishassabis',
+    description: 'Google DeepMind 공동 창립자의 AI 연구 비전과 과학 응용 견해를 공유하는 개인 계정입니다.',
+    verifiedAt: '2026-12-01',
+  },
+
+  // AI 큐레이터·실무자 (개인/전문 채널)
+  {
+    id: 'choi-openai-curator',
+    name: '최원영 · AI 트렌드 큐레이션',
+    handle: 'choi.openai',
+    company: '독립 큐레이터',
+    role: 'curator',
+    roleLabel: socialRoleLabels.curator,
+    isOfficialAccount: false,
+    platform: 'Threads',
+    language: 'ko',
+    topics: ['실무 활용', '산업 동향', '모델 출시'],
+    url: 'https://www.threads.com/@choi.openai?hl=ko',
+    description: '글로벌 빅테크 AI 업데이트, 프롬프트·실무 활용 팁을 한국어로 빠르게 정리하는 대표 채널입니다.',
+    verifiedAt: '2026-12-01',
+  },
+  {
+    id: 'karpathy-curator',
+    name: 'Andrej Karpathy',
+    handle: 'karpathy',
+    company: 'Eureka Labs · 연구자',
+    role: 'curator',
+    roleLabel: socialRoleLabels.curator,
+    isOfficialAccount: false,
+    platform: 'X',
+    language: 'en',
+    topics: ['기술 해설', '연구/논문'],
+    url: 'https://x.com/karpathy',
+    description: 'LLM 아키텍처, 에이전트 개발 및 AI 코딩 실무에 관한 심층 기술 해설을 공유합니다.',
+    verifiedAt: '2026-12-01',
+  },
+  {
+    id: 'emollick-curator',
+    name: 'Ethan Mollick',
+    handle: 'emollick',
+    company: '펜실베이니아대 와튼스쿨',
+    role: 'curator',
+    roleLabel: socialRoleLabels.curator,
+    isOfficialAccount: false,
+    platform: 'X',
+    language: 'en',
+    topics: ['실무 활용', '연구/논문'],
+    url: 'https://x.com/emollick',
+    description: '생성형 AI의 업무·교육 현장 실증 실험과 신규 모델 비교 테스트 결과를 공유합니다.',
+    verifiedAt: '2026-12-01',
+  },
+  {
+    id: 'andrew-ng-curator',
+    name: 'Andrew Ng',
+    handle: 'AndrewYNg',
+    company: 'DeepLearning.AI',
+    role: 'curator',
+    roleLabel: socialRoleLabels.curator,
+    isOfficialAccount: false,
+    platform: 'X',
+    language: 'en',
+    topics: ['기술 해설', '산업 동향'],
+    url: 'https://x.com/AndrewYNg',
+    description: '에이전트 워크플로우, 머신러닝 교육 및 AI 산업 동향에 대한 실무적 인사이트를 제공합니다.',
+    verifiedAt: '2026-12-01',
+  },
 ];
 
-export function parseMastodonFeed(payload, source, toText) {
-  if (!Array.isArray(payload)) throw new Error('게시물 응답 형식 오류');
-  return payload.flatMap((post) => {
-    if (post?.visibility !== 'public' || post?.sensitive || post?.spoiler_text || post?.reblog || post?.in_reply_to_id || String(post?.account?.id) !== source.accountId) return [];
-    const date = Date.parse(post.created_at);
-    let url;
-    try { url = new URL(post.url); } catch { return []; }
-    if (!Number.isFinite(date) || url.origin !== source.origin || !/^\/@MozillaAI\/\d+$/.test(url.pathname) || typeof post.content !== 'string') return [];
-    const text = toText(post.content).trim();
-    if (!text || suppressedPostUris.includes(post.url)) return [];
-    return [{ id:post.url, company:source.company, channel:source.channel, products:source.products, author:post.account.display_name || source.actor, handle:source.handle, repost:false, text, date:new Date(date).toISOString(), url:url.href, platform:'Mastodon' }];
-  });
-}
+export function filterSocialChannels(channels, filter = {}) {
+  const role = filter.role || '';
+  const platform = filter.platform || '';
+  const language = filter.language || '';
+  const topic = filter.topic || '';
+  const words = String(filter.query || '').trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
 
-export function parseSocialFeed(payload, source) {
-  if (!payload || !Array.isArray(payload.feed)) throw new Error('게시물 응답 형식 오류');
-  return payload.feed.flatMap((entry) => {
-    const post = entry?.post;
-    const record = post?.record;
-    const match = typeof post?.uri === 'string' && post.uri.match(/^at:\/\/(did:[a-z0-9:]+)\/app\.bsky\.feed\.post\/([a-zA-Z0-9._~-]+)$/);
-    const created = typeof record?.createdAt === 'string' ? Date.parse(record.createdAt) : NaN;
-    if (!match || !Number.isFinite(created) || typeof record?.text !== 'string' || suppressedPostUris.includes(post.uri)) return [];
-    if (post?.author?.did !== match[1]) return [];
-    const labels = [...(post.labels || []), ...(post.author.labels || [])];
-    if (labels.some((label) => ['!hide', '!warn', 'porn', 'sexual', 'nudity', 'graphic-media', 'gore'].includes(label.val) && !label.neg)) return [];
-    return [{ id: post.uri, company: source.company, channel: source.channel, products: source.products, author: post.author.displayName || post.author.handle || '작성자', handle: post.author.handle || '', repost: Boolean(entry.reason), text: record.text, date: new Date(created).toISOString(), url: `https://bsky.app/profile/${encodeURIComponent(match[1])}/post/${encodeURIComponent(match[2])}`, platform:'Bluesky' }];
+  return channels.filter((item) => {
+    if (role && item.role !== role) return false;
+    if (platform && item.platform !== platform) return false;
+    if (language && item.language !== language) return false;
+    if (topic && !item.topics.includes(topic)) return false;
+    if (words.length > 0) {
+      const haystack = `${item.name} ${item.handle} ${item.company} ${item.roleLabel} ${item.platform} ${item.topics.join(' ')} ${item.description}`.toLocaleLowerCase();
+      if (!words.every((word) => haystack.includes(word))) return false;
+    }
+    return true;
   });
 }
