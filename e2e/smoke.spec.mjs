@@ -51,6 +51,7 @@ test('직무 연결은 실제 자격과 검색 결과를 가리킨다', () => {
 
 test('기업 SNS는 최근 7일의 Bluesky와 Mastodon 게시물만 표시한다', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-11-01T12:00:00Z'));
+  await page.route('**/data/social.json', (route) => route.fulfill({ json: [] }));
   await page.route('https://public.api.bsky.app/**', (route) => route.fulfill({ json:{ feed:[] }, headers:{ 'access-control-allow-origin':'*' } }));
   await page.route('https://mastodon.social/api/v1/accounts/**', (route) => route.fulfill({ json:[
     { url:'https://mastodon.social/@MozillaAI/12345', visibility:'public', sensitive:false, created_at:'2026-10-31T12:00:00Z', content:'<p>최근 공식 소식</p>', account:{ id:'111910184138509793', display_name:'Mozilla.ai' } },
@@ -65,14 +66,46 @@ test('기업 SNS는 최근 7일의 Bluesky와 Mastodon 게시물만 표시한다
 });
 
 test('기업 SNS는 빈 계정과 조회 실패를 구분해 보여준다', async ({ page }) => {
+  await page.route('**/data/social.json', (route) => route.fulfill({ json: [] }));
   await page.route('https://public.api.bsky.app/**', (route) => route.request().url().includes('7xblllgnpqtiotu62pic747n') ? route.fulfill({ status: 503 }) : route.fulfill({ json: { feed: [] }, headers: { 'access-control-allow-origin': '*' } }));
   await page.route('https://mastodon.social/api/v1/accounts/**', (route) => route.fulfill({ json: [], headers: { 'access-control-allow-origin': '*' } }));
   await page.goto('social');
   await expect(page.getByRole('alert')).toContainText('@anthropic.com');
-  await page.getByText(/계정별 조회 상태/).click();
-  await expect(page.getByText('@anthropic.com · 조회 실패')).toBeVisible();
-  await expect(page.getByText('@hf.co · 최근 7일 표시 가능 0건')).toBeVisible();
-  await expect(page.getByText(/외부 채널 바로가기 \(게시물 자동 수집 없음\)/)).toBeVisible();
+  await expect(page.getByRole('alert')).toContainText('일부 채널');
+  await page.getByText(/채널별 연동 상태/).click();
+  await expect(page.getByText('@anthropic.com (Bluesky) · 조회 실패')).toBeVisible();
+  await expect(page.getByText('@hf.co (Bluesky) · 최근 7일 표시 가능 0건')).toBeVisible();
+  await expect(page.getByText('AI 선도 대기업 메인 소통구 (X · Twitter)')).toBeVisible();
+});
+
+test('기업 SNS는 일부 실패 시 정상 게시물을 유지하고 전체 실패·빈 결과와 구분한다', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-01T12:00:00Z'));
+  await page.route('**/data/social.json', (route) => route.fulfill({ json: [] }));
+  await page.route('https://public.api.bsky.app/**', (route) => route.request().url().includes('7xblllgnpqtiotu62pic747n') ? route.fulfill({ status: 503 }) : route.fulfill({ json: { feed: [] }, headers: { 'access-control-allow-origin': '*' } }));
+  await page.route('https://mastodon.social/api/v1/accounts/**', (route) => route.fulfill({ json: [
+    { url: 'https://mastodon.social/@MozillaAI/99999', visibility: 'public', sensitive: false, created_at: '2026-10-31T12:00:00Z', content: '<p>정상 채널 소식</p>', account: { id: '111910184138509793', display_name: 'Mozilla.ai' } },
+  ], headers: { 'access-control-allow-origin': '*' } }));
+  await page.goto('social');
+  await expect(page.getByRole('alert')).toContainText('일부 채널');
+  await expect(page.getByRole('alert')).toContainText('@anthropic.com');
+  await expect(page.getByText('정상 채널 소식')).toBeVisible();
+
+  // 전체 실패 상태
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  await page.route('**/data/social.json', (route) => route.fulfill({ status: 503 }));
+  await page.route('https://public.api.bsky.app/**', (route) => route.fulfill({ status: 503 }));
+  await page.route('https://mastodon.social/api/v1/accounts/**', (route) => route.fulfill({ status: 503 }));
+  await page.reload();
+  await expect(page.getByRole('alert')).toContainText('모든 소셜 및 미디어 채널을 불러오지 못했습니다');
+
+  // 빈 결과 상태
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+  await page.route('**/data/social.json', (route) => route.fulfill({ json: [] }));
+  await page.route('https://public.api.bsky.app/**', (route) => route.fulfill({ json: { feed: [] }, headers: { 'access-control-allow-origin': '*' } }));
+  await page.route('https://mastodon.social/api/v1/accounts/**', (route) => route.fulfill({ json: [], headers: { 'access-control-allow-origin': '*' } }));
+  await page.reload();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(page.getByText(/해당하는 공식 발표가 없습니다/)).toBeVisible();
 });
 
 test('홈과 주요 공간을 직접 열 수 있다', async ({ page }) => {

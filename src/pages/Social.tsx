@@ -36,11 +36,11 @@ export default function Social() {
     const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     const localMediaPromise = fetch(`${baseUrl}data/social.json`, { signal: abort.signal, cache: 'no-cache' })
       .then(async (res) => {
-        if (!res.ok) return [];
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        return Array.isArray(data) ? (data as SocialPost[]) : [];
-      })
-      .catch(() => []);
+        if (!Array.isArray(data)) throw new Error('응답 형식 오류');
+        return data as SocialPost[];
+      });
 
     // 2. 실시간 Bluesky 채널
     const feeds = socialSources.map(async (source) => {
@@ -313,11 +313,16 @@ export default function Social() {
       <section className="qualification-results" aria-label="SNS 및 영상 목록">
         {failures.length > 0 && failures.length === checks.length && (
           <p className="social-error" role="alert">
-            소셜 채널을 불러오지 못했습니다. 잠시 후 다시 시도하거나 상단의 공식 채널을 방문해 주세요.
+            모든 소셜 및 미디어 채널을 불러오지 못했습니다. 잠시 후 다시 시도하거나 상단의 공식 채널을 방문해 주세요.
+          </p>
+        )}
+        {failures.length > 0 && failures.length < checks.length && (
+          <p className="social-error" role="alert">
+            일부 채널({failures.join(', ')})을 불러오지 못했습니다. 정상 조회된 다른 채널의 게시물은 아래에서 확인할 수 있습니다.
           </p>
         )}
 
-        {!loading && shown.length === 0 && (
+        {!loading && failures.length < checks.length && shown.length === 0 && (
           <p className="qualification-empty">
             선택한 조건(최근 {days}일)에 해당하는 공식 발표가 없습니다. 다른 기업을 선택하거나 상단의 공식 소통 채널(X)을 직접 확인해 보세요.
           </p>
@@ -348,7 +353,7 @@ export default function Social() {
                 <div>
                   <div className="flex items-center justify-between text-xs text-gray-500 mb-1.5">
                     <span className="font-semibold text-blue-600">
-                      {post.company} · {post.platform}
+                      {post.company} · {post.channel} · {post.platform}
                     </span>
                     <time dateTime={post.date}>
                       {new Date(post.date).toLocaleString('ko-KR', {
