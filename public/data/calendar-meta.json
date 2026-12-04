@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-03T21:15:18.491Z",
-  "total": 265,
+  "fetchedAt": "2026-12-04T10:52:21.046Z",
+  "total": 266,
   "status": "success",
   "sources": [
     {
@@ -56,7 +56,7 @@
       "status": "success",
       "received": 40,
       "accepted": 23,
-      "retained": 26
+      "retained": 27
     }
   ],
   "policy": "국내 현장 또는 온라인 참여가 확인된 일정만 표시하고 지난 행사·공고는 30일 보관"
