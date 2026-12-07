@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-06T02:52:08.089Z",
+  "fetchedAt": "2026-12-07T02:56:31.633Z",
   "total": 265,
   "status": "success",
   "sources": [
@@ -41,7 +41,7 @@
       "status": "success",
       "received": 790,
       "accepted": 132,
-      "retained": 80,
+      "retained": 78,
       "rejected": 658
     },
     {
@@ -55,7 +55,7 @@
       "id": "eventus-events",
       "status": "success",
       "received": 40,
-      "accepted": 24,
+      "accepted": 26,
       "retained": 27
     }
   ],
