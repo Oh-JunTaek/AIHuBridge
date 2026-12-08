@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-07T02:56:31.633Z",
-  "total": 265,
+  "fetchedAt": "2026-12-08T07:20:45.937Z",
+  "total": 326,
   "status": "success",
   "sources": [
     {
@@ -39,10 +39,10 @@
     {
       "id": "google-developer-events",
       "status": "success",
-      "received": 790,
-      "accepted": 132,
-      "retained": 78,
-      "rejected": 658
+      "received": 577,
+      "accepted": 118,
+      "retained": 152,
+      "rejected": 459
     },
     {
       "id": "coex-events",
@@ -55,8 +55,8 @@
       "id": "eventus-events",
       "status": "success",
       "received": 40,
-      "accepted": 26,
-      "retained": 27
+      "accepted": 25,
+      "retained": 29
     }
   ],
   "policy": "국내 현장 또는 온라인 참여가 확인된 일정만 표시하고 지난 행사·공고는 30일 보관"
