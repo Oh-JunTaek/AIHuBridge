@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-08T07:20:45.937Z",
-  "total": 326,
+  "fetchedAt": "2026-12-09T06:16:28.662Z",
+  "total": 329,
   "status": "success",
   "sources": [
     {
@@ -41,13 +41,13 @@
       "status": "success",
       "received": 577,
       "accepted": 118,
-      "retained": 152,
+      "retained": 150,
       "rejected": 459
     },
     {
       "id": "coex-events",
       "status": "success",
-      "received": 2,
+      "received": 1,
       "accepted": 0,
       "retained": 2
     },
@@ -55,8 +55,8 @@
       "id": "eventus-events",
       "status": "success",
       "received": 40,
-      "accepted": 25,
-      "retained": 29
+      "accepted": 27,
+      "retained": 32
     }
   ],
   "policy": "국내 현장 또는 온라인 참여가 확인된 일정만 표시하고 지난 행사·공고는 30일 보관"
