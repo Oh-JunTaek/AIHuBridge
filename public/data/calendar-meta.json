@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-13T09:21:10.130Z",
-  "total": 320,
+  "fetchedAt": "2026-12-14T09:45:24.971Z",
+  "total": 318,
   "status": "success",
   "sources": [
     {
@@ -41,13 +41,13 @@
       "status": "success",
       "received": 577,
       "accepted": 118,
-      "retained": 138,
+      "retained": 134,
       "rejected": 459
     },
     {
       "id": "coex-events",
       "status": "success",
-      "received": 0,
+      "received": 2,
       "accepted": 0,
       "retained": 2
     },
@@ -55,7 +55,7 @@
       "id": "eventus-events",
       "status": "success",
       "received": 40,
-      "accepted": 27,
+      "accepted": 29,
       "retained": 35
     }
   ],
