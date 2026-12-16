@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-15T15:51:32.038Z",
+  "fetchedAt": "2026-12-16T09:39:42.785Z",
   "total": 326,
   "status": "success",
   "sources": [
@@ -47,7 +47,7 @@
     {
       "id": "coex-events",
       "status": "success",
-      "received": 2,
+      "received": 3,
       "accepted": 0,
       "retained": 1
     },
