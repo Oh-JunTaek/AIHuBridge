@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-16T09:39:42.785Z",
-  "total": 326,
+  "fetchedAt": "2026-12-17T01:58:03.828Z",
+  "total": 324,
   "status": "success",
   "sources": [
     {
@@ -41,7 +41,7 @@
       "status": "success",
       "received": 465,
       "accepted": 96,
-      "retained": 163,
+      "retained": 159,
       "rejected": 369
     },
     {
@@ -55,8 +55,8 @@
       "id": "eventus-events",
       "status": "success",
       "received": 40,
-      "accepted": 30,
-      "retained": 36
+      "accepted": 29,
+      "retained": 39
     }
   ],
   "policy": "국내 현장 또는 온라인 참여가 확인된 일정만 표시하고 지난 행사·공고는 30일 보관"
