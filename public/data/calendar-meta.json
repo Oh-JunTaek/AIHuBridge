@@ -1,14 +1,16 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-22T02:57:05.691Z",
-  "total": 307,
-  "status": "partial",
+  "fetchedAt": "2026-12-23T01:51:23.694Z",
+  "total": 298,
+  "status": "success",
   "sources": [
     {
       "id": "kakao",
-      "status": "error",
+      "status": "success",
+      "received": 12,
+      "accepted": 0,
       "retained": 0,
-      "error": "fetch failed"
+      "rejected": 12
     },
     {
       "id": "naver-d2",
@@ -39,7 +41,7 @@
       "status": "success",
       "received": 465,
       "accepted": 96,
-      "retained": 136,
+      "retained": 125,
       "rejected": 369
     },
     {
@@ -53,8 +55,8 @@
       "id": "eventus-events",
       "status": "success",
       "received": 40,
-      "accepted": 25,
-      "retained": 49
+      "accepted": 23,
+      "retained": 53
     }
   ],
   "policy": "국내 현장 또는 온라인 참여가 확인된 일정만 표시하고 지난 행사·공고는 30일 보관"
