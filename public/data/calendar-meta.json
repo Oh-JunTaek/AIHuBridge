@@ -1,14 +1,16 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-24T02:02:19.915Z",
-  "total": 298,
-  "status": "partial",
+  "fetchedAt": "2026-12-25T01:58:32.745Z",
+  "total": 293,
+  "status": "success",
   "sources": [
     {
       "id": "kakao",
-      "status": "error",
+      "status": "success",
+      "received": 12,
+      "accepted": 0,
       "retained": 0,
-      "error": "fetch failed"
+      "rejected": 12
     },
     {
       "id": "naver-d2",
@@ -39,7 +41,7 @@
       "status": "success",
       "received": 465,
       "accepted": 96,
-      "retained": 120,
+      "retained": 115,
       "rejected": 369
     },
     {
