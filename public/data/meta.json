@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-26T01:54:26.100Z",
-  "total": 4390,
+  "fetchedAt": "2026-12-27T01:05:20.663Z",
+  "total": 4413,
   "status": "partial",
   "sourceResults": [
     {
@@ -10,16 +10,16 @@
       "retained": 67,
       "rejected": 0,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "huggingface",
       "status": "success",
       "count": 16,
-      "retained": 42,
+      "retained": 40,
       "rejected": 0,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "deepmind",
@@ -28,7 +28,7 @@
       "retained": 11,
       "rejected": 0,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "mistral",
@@ -37,7 +37,7 @@
       "retained": 0,
       "rejected": 0,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "github",
@@ -46,7 +46,7 @@
       "retained": 10,
       "rejected": 0,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "techcrunch",
@@ -55,70 +55,70 @@
       "retained": 168,
       "rejected": 0,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "arxiv",
       "status": "success",
       "count": 24,
-      "retained": 1128,
+      "retained": 1152,
       "rejected": 0,
-      "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "mode": "recent-atom",
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "koreagnews",
       "status": "success",
       "count": 20,
-      "retained": 576,
+      "retained": 578,
       "rejected": 0,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "model-release-ko",
       "status": "success",
       "count": 20,
-      "retained": 365,
-      "rejected": 71,
+      "retained": 367,
+      "rejected": 66,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "model-release-en",
       "status": "success",
       "count": 20,
-      "retained": 249,
-      "rejected": 48,
+      "retained": 246,
+      "rejected": 45,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "koreagnews-local",
       "status": "success",
       "count": 20,
-      "retained": 537,
-      "rejected": 36,
+      "retained": 536,
+      "rejected": 31,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "geeknews",
       "status": "success",
-      "count": 10,
-      "retained": 343,
-      "rejected": 10,
+      "count": 12,
+      "retained": 346,
+      "rejected": 8,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "aitimes",
       "status": "success",
       "count": 20,
-      "retained": 609,
+      "retained": 610,
       "rejected": 0,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "kakao-tech",
@@ -132,16 +132,16 @@
       "id": "naver-d2",
       "status": "success",
       "count": 9,
-      "retained": 3,
+      "retained": 2,
       "rejected": 2,
       "mode": "rss",
-      "lastSuccessAt": "2026-12-26T01:54:26.100Z"
+      "lastSuccessAt": "2026-12-27T01:05:20.663Z"
     },
     {
       "id": "msit",
       "status": "failed",
       "count": 0,
-      "retained": 57,
+      "retained": 53,
       "lastSuccessAt": "2026-12-23T01:50:55.528Z",
       "error": "fetch failed"
     }
@@ -152,25 +152,25 @@
   ],
   "counts": {
     "openai": 83,
-    "huggingface": 58,
+    "huggingface": 56,
     "deepmind": 27,
     "mistral": 12,
     "github": 18,
     "techcrunch": 176,
-    "arxiv": 1152,
-    "koreagnews": 596,
-    "model-release-ko": 385,
-    "model-release-en": 269,
-    "koreagnews-local": 555,
-    "geeknews": 353,
-    "aitimes": 629,
+    "arxiv": 1176,
+    "koreagnews": 598,
+    "model-release-ko": 387,
+    "model-release-en": 266,
+    "koreagnews-local": 554,
+    "geeknews": 358,
+    "aitimes": 630,
     "kakao-tech": 8,
-    "naver-d2": 12,
-    "msit": 57
+    "naver-d2": 11,
+    "msit": 53
   },
   "summaryTiers": {
-    "rule": 1444,
-    "excerpt": 2946
+    "rule": 1468,
+    "excerpt": 2945
   },
   "summaryMethod": "rss-extract"
 }

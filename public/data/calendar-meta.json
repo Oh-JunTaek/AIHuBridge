@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-26T01:55:11.593Z",
-  "total": 283,
+  "fetchedAt": "2026-12-27T01:06:09.000Z",
+  "total": 276,
   "status": "partial",
   "sources": [
     {
@@ -39,7 +39,7 @@
       "status": "success",
       "received": 465,
       "accepted": 96,
-      "retained": 105,
+      "retained": 98,
       "rejected": 369
     },
     {
